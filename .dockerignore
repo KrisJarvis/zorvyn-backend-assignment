@@ -1,0 +1,12 @@
+node_modules
+npm-debug.log
+.env
+finance.db*
+.git
+.gitignore
+tests/
+README.md
+Dockerfile
+docker-compose.yml
+render.yaml
+DEPLOYMENT.md

@@ -1,0 +1,15 @@
+version: '3.8'
+
+services:
+  app:
+    build: .
+    ports:
+      - '3000:3000'
+    environment:
+      - PORT=3000
+      - NODE_ENV=production
+      - JWT_SECRET=random_secret_string_here_12345
+      - JWT_EXPIRES_IN=7d
+    volumes:
+      - ./finance.db:/app/finance.db
+    restart: unless-stopped

@@ -1,0 +1,30 @@
+# Render Blueprints (render.yaml)
+# Use this to automate your deployment on Render.com
+
+services:
+  - type: web
+    name: findash-api
+    runtime: node
+    plan: free # Change to 'starter' if you want a faster instance
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 3000
+      - key: JWT_SECRET
+        generateValue: true
+      - key: JWT_EXPIRES_IN
+        value: 7d
+      # Optionally uncomment to seed specific passwords
+      # - key: ADMIN_PASSWORD
+      #   value: admin123
+      # - key: ANALYST_PASSWORD
+      #   value: analyst123
+      # - key: VIEWER_PASSWORD
+      #   value: viewer123
+    disk:
+      name: sqlite-data
+      mountPath: /app/data
+      sizeGB: 1
