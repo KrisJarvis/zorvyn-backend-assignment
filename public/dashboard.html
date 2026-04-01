@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FinDash — Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+</head>
+<body>
+<div class="app-layout">
+  <aside class="sidebar"></aside>
+
+  <div class="main-content">
+    <header class="page-header">
+      <div>
+        <h1>Dashboard</h1>
+        <div class="page-subtitle" id="dash-date"></div>
+      </div>
+    </header>
+
+    <div class="page-body">
+      <!-- Stat Cards -->
+      <div class="stat-cards" id="stat-cards">
+        <div class="stat-card">
+          <div class="stat-card-icon green">&#8593;</div>
+          <div class="stat-card-body">
+            <div class="stat-card-label">Total Income</div>
+            <div class="stat-card-value income" id="stat-income"><span class="spinner"></span></div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-card-icon red">&#8595;</div>
+          <div class="stat-card-body">
+            <div class="stat-card-label">Total Expenses</div>
+            <div class="stat-card-value expense" id="stat-expense"><span class="spinner"></span></div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-card-icon blue">&#9830;</div>
+          <div class="stat-card-body">
+            <div class="stat-card-label">Net Balance</div>
+            <div class="stat-card-value balance" id="stat-balance"><span class="spinner"></span></div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-card-icon gray">&#9783;</div>
+          <div class="stat-card-body">
+            <div class="stat-card-label">Transactions</div>
+            <div class="stat-card-value" id="stat-count"><span class="spinner"></span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Charts (analyst+ only) -->
+      <div id="charts-section" class="charts-row hidden">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">Income vs Expenses</div>
+              <div class="card-subtitle">Monthly trends</div>
+            </div>
+            <select id="trend-year" class="form-control" style="width:auto;padding:5px 24px 5px 8px;">
+            </select>
+          </div>
+          <div class="chart-container">
+            <canvas id="trendsChart"></canvas>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">Category Breakdown</div>
+              <div class="card-subtitle" id="cat-subtitle">By category</div>
+            </div>
+            <select id="cat-type" class="form-control" style="width:auto;padding:5px 24px 5px 8px;">
+              <option value="expense">Expenses</option>
+              <option value="income">Income</option>
+            </select>
+          </div>
+          <div class="chart-container">
+            <canvas id="categoryChart"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <!-- Recent Transactions -->
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">Recent Transactions</div>
+          <a href="/transactions.html" class="btn btn-secondary btn-sm" id="view-all-link">View all</a>
+        </div>
+        <div class="table-wrapper" style="border:none;">
+          <table>
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>Category</th>
+                <th>Notes</th>
+                <th>Type</th>
+                <th class="text-right">Amount</th>
+              </tr>
+            </thead>
+            <tbody id="recent-tbody">
+              <tr class="loading-row"><td colspan="5"><span class="spinner"></span> Loading&hellip;</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="/js/api.js"></script>
+<script src="/js/dashboard.js"></script>
+</body>
+</html>
